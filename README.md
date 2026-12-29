@@ -9,7 +9,7 @@ Outil de veille quotidienne pour [uneiaparjour.fr](https://www.uneiaparjour.fr).
 ## Fonctionnement
 
 ```
-GitHub Actions (18h heure de Paris chaque jour)
+GitHub Actions (une fois par jour, avant la veille de 20h)
     ↓
 fetch_tools.py
     ↓ interroge ~39 sources (RSS, WP API, JSON API, scraping HTML)
@@ -32,7 +32,7 @@ Le script Python tourne côté serveur (GitHub Actions), sans contrainte de CORS
 📄 tools.json              ← Données générées automatiquement
 📄 README.md               ← Ce fichier
 📁 .github/workflows/
-    fetch-tools.yml        ← Déclenchement nightly 20h + manuel
+    fetch-tools.yml        ← Déclenchement quotidien + manuel
 ```
 
 ---
@@ -144,7 +144,7 @@ Un bouton **Exporter la sélection** génère un bloc texte copier-coller pour a
 ## Déclenchement
 
 Le workflow `fetch-tools.yml` s'exécute :
-- **Automatiquement** chaque soir à **20h (heure française d'été)** — `cron: '0 18 * * *'`
+- **Automatiquement** chaque jour — `cron: '17 8 * * *'` (9h17 à Paris l'hiver, 10h17 l'été). GitHub lance souvent les runs planifiés avec plusieurs heures de retard : l'heure réelle varie
 - **Manuellement** depuis l'onglet Actions → Run workflow
 
 Le commit n'est effectué que si `tools.json` a changé (`git diff --quiet`).
